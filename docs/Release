@@ -6,20 +6,20 @@ Codename: ios
 Architectures: iphoneos-arm iphoneos-arm64 iphoneos-arm64e
 Components: main
 Description: AMGFree — self-hosted jailbreak repo
-Date: Sun, 29 Nov 2026 09:49:58 UTC
+Date: Sun, 29 Nov 2026 10:37:39 UTC
 MD5Sum:
  c1b07f8f3f2fdac082f5b7a2c4d27f79              912 Packages
- af7f4d081f1b3e44a2afd2ea7e4eec99              711 Packages.gz
+ 146760f5224651a2a0da7476db427ba2              711 Packages.gz
  d21433604224dfd0e68416ed70a313f2              767 Packages.bz2
 SHA1:
  536862d678178c83edf4e898d73f9fa940187e92              912 Packages
- 92ed89f2f116f98bef34bb5bfd52adf413e21dcf              711 Packages.gz
+ 62c7e9f1a0403d4be622656df8491cbf4adf8a22              711 Packages.gz
  c0238910442d24087252844fceca1e4909a85484              767 Packages.bz2
 SHA256:
  741671a641fc1b68bfb3d3aafb5d7de6599db552965d8a64e3e3573e96ba7ed6              912 Packages
- 4033529bf945c6be405188919bb3ce1fa96890c2e79616ef40fc065b7c4374f5              711 Packages.gz
+ e40aafbbc03112eea4db41ee98455dd3e05de3669a6a80be8dec33f77c2e9fb4              711 Packages.gz
  4bcc686d117b47a20c2ae6754b32117b07ab09186fe1f7de24bddce87b59e4fe              767 Packages.bz2
 SHA512:
  74a76f9a7de3a55c6ce537f702598103701f15d5e51e449563b7cb235b3d6516500e08250d975767c1c0367c86969a7f796cd97580de225edf119283ff542f7a              912 Packages
- f272b2469ddf352a058c20f39b1f662887131666f767d4f221fa3d051f191ffafa99dcca7b9ba68d564f1788a43783530e04f068106338d463b66d99b8a9e7e8              711 Packages.gz
+ da51e6db8b655ffa27a6d9553c5a8bcd1d95742ef28cdc75289fd19ae80b126dbf0c7f448d03d989ea05acb5c5506e685b01497eec63c82733a1d53a9339e457              711 Packages.gz
  fff80ddb98b356693bec7bf24f25875475b9a41e88f4341f1bba62a36d0ce968bc2c797e7353f8105cbf129883b72ca7b2fd614d7199b4ceeac1912cab04767d              767 Packages.bz2
