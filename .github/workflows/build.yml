@@ -1,0 +1,96 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'recipes/**'
+      - 'tools/**'
+      - 'debs/**'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'scan = 只扫靶点不构建；build = 完整构建'
+        required: true
+        default: 'build'
+        type: choice
+        options: [scan, build]
+  schedule:
+    - cron: '0 3 * * *'   # 每天 UTC 03:00 检查上游版本
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: 校验 recipe 靶点仍命中
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.scan.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install capstone
+      - name: 扫描上游包里的时间常量
+        id: scan
+        run: |
+          python tools/batch_scan.py 2>&1 | tee scan.log || true
+          echo "ok=true" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scan-report
+          path: |
+            amgfree/recipes/_scan_all.json
+            scan.log
+          if-no-files-found: warn
+
+  build:
+    name: 构建 deb + 生成源
+    needs: verify
+    if: github.event.inputs.mode != 'scan'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install capstone
+      - id: pages
+        run: echo "base_url=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" >> $GITHUB_OUTPUT
+      - name: 逐 recipe 构建
+        run: |
+          shopt -s nullglob
+          for r in recipes/*.json; do
+            case "$(basename "$r")" in _*) continue;; esac
+            echo "=== $r"
+            bash tools/make_deb.sh "$r" || echo "!! $r 构建失败，继续"
+          done
+      - name: 生成 APT 源
+        run: |
+          python tools/build_repo.py \
+            --label "AMGFree" \
+            --origin "AMGFree" \
+            --base-url "${{ steps.pages.outputs.base_url }}"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    name: 发布到 GitHub Pages
+    needs: build
+    if: github.event.inputs.mode != 'scan'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

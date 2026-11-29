@@ -1,0 +1,55 @@
+{
+ "source": "AMGExpiryFix.dylib (roothide/arm64e build)",
+ "engine": "MSHookMemory -> 直接写 AMG 主程序 __TEXT",
+ "entries": [
+  {
+   "target_va": "0x1bdbf8",
+   "len": 52,
+   "orig_amg_bytes": "e700080a7b0180127bf206b97b03080a68fa41b98400072a47018052674a05b9e7001b2a7b4a4cf98400074a67424cf9e4280039",
+   "patternA_hex": "0c108252cc5cad72cc0100b90c148052ac0100390c108052ac0500390c028052ac090039cc1c8052ac0d00394c0d8052ac110039",
+   "patternB_hex": "ecff9f52ecffbf72cc0100b90c148052ac010039ec1f8052ac050039ec1f8052ac090039ec1f8052ac0d0039ec1f8052ac110039"
+  },
+  {
+   "target_va": "0x1c56e4",
+   "len": 52,
+   "orig_amg_bytes": "6cb6a6f26c2fd9f2cc55e4f20b000c8b6b010deb6b010ceb0b0100f94a0140f96a6e00f9200140f9010140f90e260094684648f9",
+   "patternA_hex": "0b108252cb5cad72ab0100b90b1480528b0100390b1080528b0500390b0280528b090039cb1c80528b0d00394b0d80528b110039",
+   "patternB_hex": "ebff9f52ebffbf72ab0100b90b1480528b010039eb1f80528b050039eb1f80528b090039eb1f80528b0d0039eb1f80528b110039"
+  },
+  {
+   "target_va": "0x1f206c",
+   "len": 4,
+   "orig_amg_bytes": "680640f9",
+   "patternA_hex": "eab79f1a",
+   "patternB_hex": "0a008052"
+  },
+  {
+   "target_va": "0x3a41b4",
+   "len": 8,
+   "orig_amg_bytes": "6c4500394c494039",
+   "patternA_hex": "0b9088d28b70adf2",
+   "patternB_hex": "ebff9fd2ebffbff2"
+  },
+  {
+   "target_va": "0x4d3198",
+   "len": 8,
+   "orig_amg_bytes": "282d00f9e8030daa",
+   "patternA_hex": "6a0940f94a0140f9",
+   "patternB_hex": "eabd85526a34ad72"
+  },
+  {
+   "target_va": "0x4d8320",
+   "len": 4,
+   "orig_amg_bytes": "29010012",
+   "patternA_hex": "ea379f1a",
+   "patternB_hex": "0a008052"
+  },
+  {
+   "target_va": "0x69016c",
+   "len": 16,
+   "orig_amg_bytes": "28b13a39695647f968ae4cb929054039",
+   "patternA_hex": "0a048d528a61ad720a000a6beab79f1a",
+   "patternB_hex": "eaff9f52eaffbf720a000a6bea379f1a"
+  }
+ ]
+}

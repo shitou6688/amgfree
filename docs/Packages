@@ -1,0 +1,17 @@
+Package: com.amg456.roothide
+Name: 纯净版33.3_AMG奔驰正版[隐根]
+Version: 33.3
+Architecture: iphoneos-arm64e
+Section: AMG
+Priority: optional
+Maintainer: AMG官方源™
+Author: AMG
+Depends: firmware (>= 8.0), mobilesubstrate
+Icon: file:///Applications/Cydia.app/Sections/Tweaks.png
+Filename: pool/iphoneos-arm64e/com.amg456.roothide_33.3_iphoneos-arm64e.deb
+Size: 6108750
+MD5sum: 0524d5df25cf6807c65294e3e04aefa0
+SHA1: f71d6e7da2339114daa50e40316458ce822db62c
+SHA256: 23c37823fc4310079c67d83d09034c6ee9b48c4361dac41b0445e009d9ae63b8
+SHA512: b287f7f059d4baa997b9cd08c47490cb83e5aa8c7dc74128be7c15141d4e3dc3f3b0c37bc8eff76df24c3c19f8cb218fd6cad90b7616213f753929ca7440ba20
+Description: AMG 改串清理,全息备份,模拟定位,脚本调用,智能飞行,防越狱检测,支持iOS8-iOS17全系越狱可用,支持有根和无根,支持隐藏越狱RootHide等所有越狱工具,支持所有可越狱机型。

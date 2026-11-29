@@ -1,0 +1,16 @@
+# 上游二进制不放进 git —— CI 现拉现改
+.work/
+recipes/_scan_all.json
+recipes/*.tscan.json
+*.tscan.json
+*.sem.json
+*.patched
+*.nosig
+*.bin.t
+*.bin.p
+*.bin.w
+*.bin.final
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

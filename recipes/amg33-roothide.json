@@ -1,0 +1,107 @@
+{
+ "package": "com.amg456.roothide",
+ "display": "AMG 纯净版 33.3 隐根（去校验构建）",
+ "upstream": {
+  "repo": "https://repo.amg456.com/",
+  "debs": [
+   "https://repo.amg456.com/debs/89.deb"
+  ]
+ },
+ "arch": "iphoneos-arm64e",
+ "binary": "Applications/AMG.app/AMG",
+ "verified_on": "33.3",
+ "patch_strategy": "semantic-const",
+ "notes": [
+  "常量靶点由 tools/tscan.py --consts 生成，不依赖字节签名，跨架构可用",
+  "布尔/指针靶点目前只有 arm64e 偏移，换架构必须先跑 apply_eofix 的 VA 映射验证",
+  "打完后 LC_LOAD_DYLIB(TG@wx_zyyy) 降为 LC_LOAD_WEAK_DYLIB，kapi 离线也不 abort"
+ ],
+ "consts": [
+  {
+   "value": "0x6ae61080",
+   "utc": "2026-10-31 16:00",
+   "meaning": "到期阈值 A"
+  },
+  {
+   "value": "0x6b844480",
+   "utc": "2027-02-28 16:00",
+   "meaning": "到期阈值 B（x 寄存器）"
+  },
+  {
+   "value": "0x6b0c6820",
+   "utc": "2026-11-29 18:00",
+   "meaning": "构建新鲜度门槛"
+  }
+ ],
+ "va_patches": [
+  {
+   "va": "0x1001f206c",
+   "len": 4,
+   "from": "eab79f1a",
+   "to": "0a008052",
+   "asm": "cset w10,ge -> mov w10,#0",
+   "arch": "arm64e"
+  },
+  {
+   "va": "0x1004d3198",
+   "len": 8,
+   "from": "6a0940f94a0140f9",
+   "to": "eabd85526a34ad72",
+   "asm": "ldr/ldr -> mov/movk",
+   "arch": "arm64e"
+  },
+  {
+   "va": "0x1004d8320",
+   "len": 4,
+   "from": "ea379f1a",
+   "to": "0a008052",
+   "asm": "cset w10,hs -> mov w10,#0",
+   "arch": "arm64e"
+  },
+  {
+   "va": "0x1003a41b4",
+   "len": 8,
+   "from": "0b9088d28b70adf2",
+   "to": "ebff9fd2ebffbff2",
+   "asm": "mov/movk(0x6b844480) -> 0xffff:0xffff",
+   "arch": "arm64e"
+  },
+  {
+   "va": "0x1001bdbf8",
+   "len": 52,
+   "from": "0c108252cc5cad72cc0100b90c148052ac0100390c108052ac0500390c028052ac090039cc1c8052ac0d00394c0d8052ac110039",
+   "to": "ecff9f52ecffbf72cc0100b90c148052ac010039ec1f8052ac050039ec1f8052ac090039ec1f8052ac0d0039ec1f8052ac110039",
+   "asm": "52 字节：5 段 mov/movk 推 0xffff，strb 0x80 -> 0xff",
+   "arch": "arm64e"
+  },
+  {
+   "va": "0x1001c56e4",
+   "len": 52,
+   "from": "0b108252cb5cad72ab0100b90b1480528b0100390b1080528b0500390b0280528b090039cb1c80528b0d00394b0d80528b110039",
+   "to": "ebff9f52ebffbf72ab0100b90b1480528b010039eb1f80528b050039eb1f80528b090039eb1f80528b0d0039eb1f80528b110039",
+   "asm": "52 字节：5 段 mov/movk 推 0xffff，strb 0x80 -> 0xff",
+   "arch": "arm64e"
+  },
+  {
+   "va": "0x10069016c",
+   "len": 16,
+   "from": "0a048d528a61ad720a000a6beab79f1a",
+   "to": "eaff9f52eaffbf720a000a6bea379f1a",
+   "asm": "0x6b0c6820 推到 0xffff; cset ge->hs",
+   "arch": "arm64e"
+  }
+ ],
+ "weak_dylibs": [
+  "TG@wx_zyyy"
+ ],
+ "sign": {
+  "strip_before": [
+   "Applications/AMG.app/AMG"
+  ],
+  "resign_after": [
+   "Applications/AMG.app/AMG"
+  ],
+  "tool": "ldid -S",
+  "roothide_extra": "jbctl trustcache add $(jbroot <path>)"
+ }
+}

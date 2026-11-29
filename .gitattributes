@@ -1,0 +1,12 @@
+* text=auto eol=lf force
+
+*.sh   text eol=lf
+*.py   text eol=lf
+*.yml  text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+Packages      text eol=lf
+Packages.gz   binary
+Packages.bz2  binary
+Release       text eol=lf
+*.deb binary
